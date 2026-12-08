@@ -24,6 +24,30 @@
           "value": "该判据用轨道点之间的距离和一条跟踪轨道表达等长词替换。跳点附近可省略的区间一致有界，其余比较沿用给定时间坐标。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty carriers have vacuous input predicates. Empty exterior words can reuse w, a zero threshold can be increased, and short forward initial portions are handled by t+L ≤ s.",
+        "correspondence": {
+          "conclusion": "On each of the two shift time domains, quasi-finite type is equivalent to uniform same-time shadowing of a single jump away from a bounded interval.",
+          "correspondence": "Both language predicates reproduce the admissible concatenations with a replacement of identical length. Each Lean tracing predicate matches its manuscript quantifiers, original clock, strict bounds and time ranges.",
+          "definitions": "Definition 3.5 is the uniform exact-length bridge condition. Section 2 defines finite-alphabet shifts and extends the conventions to forward shifts. The single-jump shadowing definition is supplied in the frozen manuscript.",
+          "hypotheses": "Use a finite discrete alphabet, a closed shift-invariant carrier and a metric compatible with its induced product topology.",
+          "reviewer": "site-review-Wj5JM7gelV4oSEVWu8qQ6MYbS_dxwN4zaoFXTAA8aSI",
+          "scope": "This is a proposed affirmative answer to the entire Question 5.4 characterization request, including forward shifts by Section 2.",
+          "source_statement": "Can being a subshift of quasi-finite type be reasonably characterized as a form of shadowing in subshifts? arXiv:2509.04312v1, Section 5, Question 5.4."
+        },
+        "dependencies": "The Target imports Mathlib.Dynamics.SymbolicDynamics.Basic and Mathlib.Topology.MetricSpace.Defs. The companion two-sided result is fixed at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871. The forward argument uses the finite-coordinate uniformity basis and compactness.",
+        "domains": "All finite discrete alphabets and all Mathlib Subshift carriers over ℤ and ℕ, under any compatible metric.",
+        "evidence": {
+          "audit_sha256": "851a31e4f7bbaa013dbf8a5cc430c8e216e3d89649646524740b88d4d817d192",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1bff5cfaa441f547b9905b3e003ee3ccd654522d9bd2bd49f695df0e9b8a63a6"
+        },
+        "nonvacuity": "Compatible metrics exist. In nonempty subshifts, each positive tolerance admits true orbit inputs. The same z is constrained on both prescribed portions, with a cutoff uniform even in the forward jump time.",
+        "preparer": "site-publication-517eab9654d054ae33dde2ce21b69b6f4ae69470",
+        "reviewer": "site-review-Wj5JM7gelV4oSEVWu8qQ6MYbS_dxwN4zaoFXTAA8aSI",
+        "source_sha256": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb",
+        "target_digest": "4fe3d32b543b842e04128623275432d0ff3ec63132a8809d516237e4f626fec4"
+      },
       "source": {
         "authors": [
           "Jonathan Meddaugh",
@@ -35,7 +59,7 @@
         "revision": "517eab9654d054ae33dde2ce21b69b6f4ae69470",
         "sha256": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fe3d32b543b842e04128623275432d0ff3ec63132a8809d516237e4f626fec4"
     }
   }
