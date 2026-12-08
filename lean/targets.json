@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-050942-C984-MeddaughStephens54QFTShadowing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Meddaugh and Stephens ask whether quasi-finite type can be characterized by a shadowing property. Prove the following equivalence for both two-sided and forward subshifts over finite alphabets.\n\nLet $X$ be a closed shift-invariant subset of $A^{\\mathbb Z}$ or $A^{\\mathbb N}$, where $A$ is finite and discrete and $\\mathbb N$ contains zero for time and coordinate indices. Write $\\sigma$ for the left shift and let $d$ be a metric on $X$ compatible with the product topology restricted to $X$.\n\nBy Definition 3.5, $X$ is of **quasi-finite type** if there is a positive integer $M$ such that whenever $uw$ and $wv$ occur in $X$ and $|w|\\ge M$, there is a word $w'$ with $|w'|=|w|$ such that $uw'v$ occurs in $X$.\n\nThe proposed **uniform shadowing of a single jump** means that for every $\\varepsilon>0$ there are $\\delta>0$ and a positive integer $L$, with the following property.\n\n- **Two-sided subshifts.** Whenever $x,y\\in X$ and $d(x,y)<\\delta$, there is one $z\\in X$ such that $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$ for every integer $t\\le-L$ and $d(\\sigma^t z,\\sigma^t y)<\\varepsilon$ for every integer $t\\ge L$. The pseudo-orbit uses the orbit of $x$ through time $-1$ and the orbit of $y$ from time $0$.\n- **Forward subshifts.** For every jump time $s\\in\\mathbb N$ and every $x,y\\in X$ with $d(\\sigma^s x,y)<\\delta$, there is one $z\\in X$ such that $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$ for every $t\\in\\mathbb N$ with $t+L\\le s$, and $d(\\sigma^t z,\\sigma^{t-s}y)<\\varepsilon$ for every $t\\in\\mathbb N$ with $t\\ge s+L$. The pseudo-orbit follows the orbit of $x$ up to the jump and starts the orbit of $y$ at time $s$.\n\nShow that, for each such $X$ and each compatible $d$, $X$ is of quasi-finite type if and only if it has the corresponding single-jump shadowing property.\n",
+          "title": "Meddaugh–Stephens Question 5.4 on Shadowing Characterizations of Quasi-Finite Type",
+          "value": "The criterion expresses exact-length word replacement using distances between orbit points and one tracing orbit, with a uniform omission around the jump and all comparisons at the prescribed times."
+        },
+        "zh": {
+          "statement": "Meddaugh 与 Stephens 问，能否用一种跟踪性质刻画准有限型。请在有限字母表上的双边子移位和单边子移位中分别证明下述等价。\n\n设 $A$ 是有限离散字母表，$X$ 是 $A^{\\mathbb Z}$ 或 $A^{\\mathbb N}$ 中闭且移位不变的子集。时间和坐标指标 $\\mathbb N$ 含零。记左移位为 $\\sigma$，令 $d$ 为 $X$ 上与积拓扑的子空间拓扑相容的度量。\n\n按定义 3.5，若存在正整数 $M$，使得每当 $uw$ 和 $wv$ 均在 $X$ 中出现且 $|w|\\ge M$ 时，总存在一个词 $w'$，满足 $|w'|=|w|$ 且 $uw'v$ 在 $X$ 中出现，则称 $X$ 为**准有限型**。\n\n**单跳伪轨道的一致跟踪**指对每个 $\\varepsilon>0$，都存在 $\\delta>0$ 和正整数 $L$，使下列相应条件成立。\n\n- **双边子移位。** 每当 $x,y\\in X$ 且 $d(x,y)<\\delta$，都存在同一个 $z\\in X$，使每个整数 $t\\le-L$ 都满足 $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$，每个整数 $t\\ge L$ 都满足 $d(\\sigma^t z,\\sigma^t y)<\\varepsilon$。伪轨道到时刻 $-1$ 为止沿 $x$ 的轨道，从时刻 $0$ 起沿 $y$ 的轨道。\n- **单边子移位。** 对任意跳点时刻 $s\\in\\mathbb N$，每当 $x,y\\in X$ 且 $d(\\sigma^s x,y)<\\delta$，都存在同一个 $z\\in X$，使每个满足 $t+L\\le s$ 的自然数时刻 $t$ 都有 $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$，每个满足 $t\\ge s+L$ 的自然数时刻 $t$ 都有 $d(\\sigma^t z,\\sigma^{t-s}y)<\\varepsilon$。伪轨道在跳点之前沿 $x$ 的轨道，在时刻 $s$ 开始沿 $y$ 的轨道。\n\n证明对每个这样的 $X$ 和每个相容度量 $d$，$X$ 为准有限型当且仅当它具有相应的单跳跟踪性质。",
+          "title": "Meddaugh–Stephens 问题 5.4：准有限型的跟踪刻画",
+          "value": "该判据用轨道点之间的距离和一条跟踪轨道表达等长词替换。跳点附近可省略的区间一致有界，其余比较沿用给定时间坐标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Meddaugh",
+          "Elyssa Stephens"
+        ],
+        "locator": "Section 5, Question 5.4. Section 2 (including forward shifts) and Definition 3.5.",
+        "path": "README.md",
+        "prior_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.4 in arXiv:2509.04312v1. Their Theorem 3.7 gives neighborhood 2-shadowing as a consequence of quasi-finite type. TrureTuring proves the two-sided single-jump equivalence in D5.S1.Dynamics.Shadowing.quasiFiniteType_iff_twoTailShadowing at revision 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+        "revision": "517eab9654d054ae33dde2ce21b69b6f4ae69470",
+        "sha256": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb"
+      },
+      "state": "preparing",
+      "target_digest": "4fe3d32b543b842e04128623275432d0ff3ec63132a8809d516237e4f626fec4"
+    }
+  }
 }
