@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Integer shift invariance gives inverse shifts. Natural invariance admits forward subshifts with or without surjectivity.",
+      "clause": "alphabet_and_shift_domains",
+      "conclusion": "Both the integer-indexed and zero-based natural-indexed domains are covered.",
+      "definitions": "Mathlib Subshift packages a closed set preserved under shift at all indices. FullShift.shift at one is the left shift.",
+      "dependencies": "Mathlib.Dynamics.SymbolicDynamics.Basic provides Subshift, mapsTo and FullShift.shift.",
+      "hypotheses": "Closedness and shift invariance are carried by Subshift. Finite and DiscreteTopology apply to A.",
+      "nonvacuity": "A constant configuration gives a nonempty invariant subshift over a one-letter alphabet.",
+      "quantifiers": "The target quantifies each finite discrete alphabet and then all closed subshifts of each of the two time types.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.4 in the 4 September 2025 arXiv v1. Section 2 explicitly extends the shift conventions to the forward setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infimum printed in Section 2 vanishes for distinct configurations because all sufficiently large windows disagree. The frozen manuscript explicitly uses genuine compatible metrics.",
+      "clause": "compatible_metric",
+      "conclusion": "Metric closeness and sufficiently large finite-window agreement control each other uniformly on the carrier.",
+      "definitions": "The metric topology equals the induced topology on the subshift carrier.",
+      "dependencies": "MetricSpace, the induced carrier topology and the diagonal uniformity of a compact space.",
+      "hypotheses": "All coordinates have the discrete topology. The finite alphabet product is compact, and the carrier is closed.",
+      "nonvacuity": "Countable products of finite discrete spaces are metrizable, and a standard first-disagreement metric supplies an example.",
+      "quantifiers": "Each subshift is tested in every compatible metric with its own distance comparisons.",
+      "scope_and_credit": "Section 2 works in compact metric dynamics. The topology-compatible interpretation preserves the intended shadowing setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one exterior length is zero, its word constraint is automatic and the witness for the other input concatenation works with w. A zero threshold may be increased to one.",
+      "clause": "bilateral_exact_bridge",
+      "conclusion": "One configuration realizes the exterior words and a bridge of the original length.",
+      "definitions": "The consecutive intervals for u, w and v have lengths p, n and q. MatchesBilateral checks all coordinates. The new word has the same interval as w.",
+      "dependencies": "Set.Icc, integer shift invariance and the two occurrence witnesses.",
+      "hypotheses": "The two occurrences agree on the common bridge values. Integer shifts align the original occurrences at the same chosen bridge starting coordinate.",
+      "nonvacuity": "The premise permits arbitrary long shared bridges and independently chosen exterior lengths, and the replacement must coexist with both exteriors.",
+      "quantifiers": "A single threshold M governs all bridge lengths n at least M, all integer locations a, all outer lengths and both legal input concatenations.",
+      "scope_and_credit": "Definition 3.5 gives the exact-length language rule on which Question 5.4 is based.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 encodes an empty word. The corresponding witness with the original bridge provides the output when an exterior word is empty.",
+      "clause": "forward_exact_bridge",
+      "conclusion": "The output simultaneously realizes u followed by an n-letter replacement and v starting at p+n.",
+      "definitions": "Finite words are functions on Fin of the required length. Forward shifts move a legal occurrence to the origin. The first concatenation places w at p, the second at zero.",
+      "dependencies": "Fin, natural addition and Subshift.mapsTo.",
+      "hypotheses": "Only nonnegative shifts are needed to turn an arbitrary occurrence into a prefix. The two copies of w share values at relative positions.",
+      "nonvacuity": "Every nonempty subshift has prefix occurrences of arbitrarily long words, and general u and v are both constrained by the same output configuration.",
+      "quantifiers": "One M works for every n at least M and all exterior lengths, words and pairs of witnesses.",
+      "scope_and_credit": "Definition 3.5 applies to forward shifts by the explicit convention in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. Changing the origin for an integer jump is possible by invertibility of the two-sided shift.",
+      "clause": "bilateral_single_jump",
+      "conclusion": "The tracer stays strictly within ε of the respective orbit at every t ≤ -L and every t ≥ L.",
+      "definitions": "The two-sided pseudo-orbit uses x through t=-1 and y from t=0. At the only possible discontinuity, the distance from shift of the previous point to the next point is d(x,y).",
+      "dependencies": "MetricSpace.dist and the integer shift action. The fixed TrureTuring declaration quasiFiniteType_iff_twoTailShadowing gives this branch.",
+      "hypotheses": "The sole jump must be strictly smaller than δ and the tracer uses the original integer clock.",
+      "nonvacuity": "Both tails contain infinitely many times. With x=y a true orbit gives a qualifying input for every δ.",
+      "quantifiers": "For each positive ε, choose one positive δ and one positive L before quantifying x and y. One z must satisfy every prescribed time on both tails.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.4 in the 4 September 2025 arXiv v1. The specific one-jump criterion is the proposed characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When s<L, the first time range is empty and the second remains infinite. On the right t≥s ensures exact natural subtraction.",
+      "clause": "forward_single_jump",
+      "conclusion": "Shadow x at t+L ≤ s and y at t ≥ s+L, with comparisons at the original times of the tracing orbit.",
+      "definitions": "Time t in the second portion corresponds to the point at time t-s on the orbit of y.",
+      "dependencies": "Mathlib natural-time shift and compactness of the forward subshift. The proof supplies the forward branch in the submitted Lean file.",
+      "hypotheses": "Every nonnegative jump time is allowed and the jump must be strictly smaller than δ.",
+      "nonvacuity": "All sufficiently late times are required for every jump time. Choosing s≥L additionally gives a nonempty left portion.",
+      "quantifiers": "The positive δ and positive L are fixed before s, x and y. The same z works at all eligible times on both portions.",
+      "scope_and_credit": "Section 2 covers forward shifts. The frozen formalization supplies the natural-time form of the proposed criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty subshift both predicates are automatic. Positive thresholds and cutoffs remain available in the other cases.",
+      "clause": "characterization",
+      "conclusion": "Each side implies the other, giving a concrete affirmative answer to the open-ended characterization question.",
+      "definitions": "The metric side is stated entirely using orbit distances, one tracer and a uniformly bounded omitted time interval. The language side uses exact-length replacement.",
+      "dependencies": "The frozen target requires Mathlib. The solution uses the pinned bilateral theorem and formalizes the forward counterpart separately.",
+      "hypotheses": "The finite discrete alphabet and compact closed carrier give uniform metric control by finite coordinate windows.",
+      "nonvacuity": "The criterion independently constrains the tails of a qualifying single-jump pseudo-orbit. Coordinate zero then detects letters for the converse.",
+      "quantifiers": "Both directions hold for each subshift and each compatible metric, in both index domains.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.4 in the 4 September 2025 arXiv v1. Theorem 3.7 proves a consequence about neighborhood 2-shadowing. The frozen target asks for the proposed one-jump equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bff5cfaa441f547b9905b3e003ee3ccd654522d9bd2bd49f695df0e9b8a63a6",
+  "repository": "lean4human/L4H-20261208-050942-C984-MeddaughStephens54QFTShadowing",
+  "reviewer_operation": "site-review-Wj5JM7gelV4oSEVWu8qQ6MYbS_dxwN4zaoFXTAA8aSI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5 poses Question 5.4 as an open-ended request for a shadowing characterization. The frozen manuscript labels its one-jump criterion as proposed. Definition 3.5 supplies the exact-length language condition, and Section 2 supplies the finite alphabet, topology, shifts and the forward convention. The clauses cover the two domains, compatible metrics, both language predicates, both time-normalized tracing predicates and their biconditionals. Matching intervals align by integer shifts. Forward legality becomes prefix legality by a nonnegative shift. Zero-length exterior constraints are automatic and a zero threshold can be increased. The other Section 5 questions address hierarchy, a neighborhood 2-shadowing counterexample, a language characterization of neighborhood 2-shadowing and small periodic sets. The paper gives QFT implies neighborhood 2-shadowing in Theorem 3.7. The two-sided proposed equivalence is formalized by TrureTuring at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871. The accompanying Lean solution adds both forward implications.",
+  "source_digest": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb",
+  "target_id": "proposition"
+}

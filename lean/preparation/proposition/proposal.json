@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a closed shift-invariant subset of $A^{\\mathbb Z}$ or $A^{\\mathbb N}$, where $A$ is finite and discrete",
+      "id": "alphabet_and_shift_domains",
+      "lean_fragment": "∀ (A : Type) [TopologicalSpace A] [DiscreteTopology A] [Finite A],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $d$ be a metric on $X$ compatible with the product topology restricted to $X$.",
+      "id": "compatible_metric",
+      "lean_fragment": "d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace X.carrier) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a word $w'$ with $|w'|=|w|$ such that $uw'v$ occurs in $X$.",
+      "id": "bilateral_exact_bridge",
+      "lean_fragment": "∃ w' : Set.Icc a (a + n - 1) → A, ∃ z : X.carrier,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whenever $uw$ and $wv$ occur in $X$ and $|w|\\ge M$",
+      "id": "forward_exact_bridge",
+      "lean_fragment": "(∃ y : X.carrier, matchesForward y.1 0 w ∧ matchesForward y.1 n v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $t\\le-L$ and $d(\\sigma^t z,\\sigma^t y)<\\varepsilon$ for every integer $t\\ge L$.",
+      "id": "bilateral_single_jump",
+      "lean_fragment": "∀ x y : X.carrier, dist x y < δ →\n      ∃ z : X.carrier,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every jump time $s\\in\\mathbb N$ and every $x,y\\in X$ with $d(\\sigma^s x,y)<\\delta$",
+      "id": "forward_single_jump",
+      "lean_fragment": "∀ (s : ℕ) (x y : X.carrier), dist (shiftAt X s x) y < δ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if it has the corresponding single-jump shadowing property.",
+      "id": "characterization",
+      "lean_fragment": "MeddaughStephens54.forwardQFT X ↔ MeddaughStephens54.forwardShadowing X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-517eab9654d054ae33dde2ce21b69b6f4ae69470",
+  "reading": {
+    "en": {
+      "contribution": "The proposed equivalence uses a uniform time cutoff around the only jump. It covers two-sided and forward subshifts in every compatible metric.",
+      "credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.4 in the 4 September 2025 arXiv v1. Their Theorem 3.7 derives neighborhood 2-shadowing from quasi-finite type. TrureTuring supplies the two-sided single-jump equivalence. The accompanying Lean implementation supplies the forward equivalence.",
+      "motivation": "Question 5.4 asks for a dynamical characterization of quasi-finite type. Exact-length word replacement motivates using one orbit to trace a single jump at the original times.",
+      "statement": "Meddaugh and Stephens ask whether quasi-finite type can be characterized by a shadowing property. Prove the following equivalence for both two-sided and forward subshifts over finite alphabets.\n\nLet $X$ be a closed shift-invariant subset of $A^{\\mathbb Z}$ or $A^{\\mathbb N}$, where $A$ is finite and discrete and $\\mathbb N$ contains zero for time and coordinate indices. Write $\\sigma$ for the left shift and let $d$ be a metric on $X$ compatible with the product topology restricted to $X$.\n\nBy Definition 3.5, $X$ is of **quasi-finite type** if there is a positive integer $M$ such that whenever $uw$ and $wv$ occur in $X$ and $|w|\\ge M$, there is a word $w'$ with $|w'|=|w|$ such that $uw'v$ occurs in $X$.\n\nThe proposed **uniform shadowing of a single jump** means that for every $\\varepsilon>0$ there are $\\delta>0$ and a positive integer $L$, with the following property.\n\n- **Two-sided subshifts.** Whenever $x,y\\in X$ and $d(x,y)<\\delta$, there is one $z\\in X$ such that $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$ for every integer $t\\le-L$ and $d(\\sigma^t z,\\sigma^t y)<\\varepsilon$ for every integer $t\\ge L$. The pseudo-orbit uses the orbit of $x$ through time $-1$ and the orbit of $y$ from time $0$.\n- **Forward subshifts.** For every jump time $s\\in\\mathbb N$ and every $x,y\\in X$ with $d(\\sigma^s x,y)<\\delta$, there is one $z\\in X$ such that $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$ for every $t\\in\\mathbb N$ with $t+L\\le s$, and $d(\\sigma^t z,\\sigma^{t-s}y)<\\varepsilon$ for every $t\\in\\mathbb N$ with $t\\ge s+L$. The pseudo-orbit follows the orbit of $x$ up to the jump and starts the orbit of $y$ at time $s$.\n\nShow that, for each such $X$ and each compatible $d$, $X$ is of quasi-finite type if and only if it has the corresponding single-jump shadowing property.\n",
+      "title": "Meddaugh–Stephens Question 5.4 on Shadowing Characterizations of Quasi-Finite Type"
+    },
+    "zh": {
+      "contribution": "题面提出以跳点附近一致有界的时间区间为截断，对任意相容度量下的双边和单边子移位给出等价判据。",
+      "credit": "Jonathan Meddaugh 与 Elyssa Stephens 在 2025 年 9 月 4 日的 arXiv v1 提出第 5.4 问。原文定理 3.7 证明准有限型推出邻域 2-跟踪。TrureTuring 给出双边单跳等价，随附 Lean 解答给出单边等价。",
+      "motivation": "第 5.4 问寻求准有限型的动力学刻画。等长词替换自然对应于用同一条轨道在原时间坐标跟踪单跳伪轨道。",
+      "statement": "Meddaugh 与 Stephens 问，能否用一种跟踪性质刻画准有限型。请在有限字母表上的双边子移位和单边子移位中分别证明下述等价。\n\n设 $A$ 是有限离散字母表，$X$ 是 $A^{\\mathbb Z}$ 或 $A^{\\mathbb N}$ 中闭且移位不变的子集。时间和坐标指标 $\\mathbb N$ 含零。记左移位为 $\\sigma$，令 $d$ 为 $X$ 上与积拓扑的子空间拓扑相容的度量。\n\n按定义 3.5，若存在正整数 $M$，使得每当 $uw$ 和 $wv$ 均在 $X$ 中出现且 $|w|\\ge M$ 时，总存在一个词 $w'$，满足 $|w'|=|w|$ 且 $uw'v$ 在 $X$ 中出现，则称 $X$ 为**准有限型**。\n\n**单跳伪轨道的一致跟踪**指对每个 $\\varepsilon>0$，都存在 $\\delta>0$ 和正整数 $L$，使下列相应条件成立。\n\n- **双边子移位。** 每当 $x,y\\in X$ 且 $d(x,y)<\\delta$，都存在同一个 $z\\in X$，使每个整数 $t\\le-L$ 都满足 $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$，每个整数 $t\\ge L$ 都满足 $d(\\sigma^t z,\\sigma^t y)<\\varepsilon$。伪轨道到时刻 $-1$ 为止沿 $x$ 的轨道，从时刻 $0$ 起沿 $y$ 的轨道。\n- **单边子移位。** 对任意跳点时刻 $s\\in\\mathbb N$，每当 $x,y\\in X$ 且 $d(\\sigma^s x,y)<\\delta$，都存在同一个 $z\\in X$，使每个满足 $t+L\\le s$ 的自然数时刻 $t$ 都有 $d(\\sigma^t z,\\sigma^t x)<\\varepsilon$，每个满足 $t\\ge s+L$ 的自然数时刻 $t$ 都有 $d(\\sigma^t z,\\sigma^{t-s}y)<\\varepsilon$。伪轨道在跳点之前沿 $x$ 的轨道，在时刻 $s$ 开始沿 $y$ 的轨道。\n\n证明对每个这样的 $X$ 和每个相容度量 $d$，$X$ 为准有限型当且仅当它具有相应的单跳跟踪性质。",
+      "title": "Meddaugh–Stephens 问题 5.4：准有限型的跟踪刻画"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-050942-C984-MeddaughStephens54QFTShadowing",
+  "review_scope": {
+    "boundary_cases": "Empty carriers have vacuous input predicates. Empty exterior words can reuse w, a zero threshold can be increased, and short forward initial portions are handled by t+L ≤ s.",
+    "correspondence": {
+      "conclusion": "On each of the two shift time domains, quasi-finite type is equivalent to uniform same-time shadowing of a single jump away from a bounded interval.",
+      "correspondence": "Both language predicates reproduce the admissible concatenations with a replacement of identical length. Each Lean tracing predicate matches its manuscript quantifiers, original clock, strict bounds and time ranges.",
+      "definitions": "Definition 3.5 is the uniform exact-length bridge condition. Section 2 defines finite-alphabet shifts and extends the conventions to forward shifts. The single-jump shadowing definition is supplied in the frozen manuscript.",
+      "hypotheses": "Use a finite discrete alphabet, a closed shift-invariant carrier and a metric compatible with its induced product topology.",
+      "reviewer": "site-review-Wj5JM7gelV4oSEVWu8qQ6MYbS_dxwN4zaoFXTAA8aSI",
+      "scope": "This is a proposed affirmative answer to the entire Question 5.4 characterization request, including forward shifts by Section 2.",
+      "source_statement": "Can being a subshift of quasi-finite type be reasonably characterized as a form of shadowing in subshifts? arXiv:2509.04312v1, Section 5, Question 5.4."
+    },
+    "dependencies": "The Target imports Mathlib.Dynamics.SymbolicDynamics.Basic and Mathlib.Topology.MetricSpace.Defs. The companion two-sided result is fixed at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871. The forward argument uses the finite-coordinate uniformity basis and compactness.",
+    "domains": "All finite discrete alphabets and all Mathlib Subshift carriers over ℤ and ℕ, under any compatible metric.",
+    "nonvacuity": "Compatible metrics exist. In nonempty subshifts, each positive tolerance admits true orbit inputs. The same z is constrained on both prescribed portions, with a cutoff uniform even in the forward jump time.",
+    "preparer": "site-publication-517eab9654d054ae33dde2ce21b69b6f4ae69470",
+    "reviewer": "site-review-Wj5JM7gelV4oSEVWu8qQ6MYbS_dxwN4zaoFXTAA8aSI",
+    "source_sha256": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb",
+    "target_digest": "4fe3d32b543b842e04128623275432d0ff3ec63132a8809d516237e4f626fec4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Meddaugh",
+      "Elyssa Stephens"
+    ],
+    "locator": "Section 5, Question 5.4. Section 2 (including forward shifts) and Definition 3.5.",
+    "path": "README.md",
+    "prior_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.4 in arXiv:2509.04312v1. Their Theorem 3.7 gives neighborhood 2-shadowing as a consequence of quasi-finite type. TrureTuring proves the two-sided single-jump equivalence in D5.S1.Dynamics.Shadowing.quasiFiniteType_iff_twoTailShadowing at revision 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+    "revision": "517eab9654d054ae33dde2ce21b69b6f4ae69470",
+    "sha256": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb"
+  },
+  "source_digest": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb",
+  "sources": {
+    "README.md": {
+      "sha256": "ed18db8e986fb3fdce0ba05eba0c36000b8e5c6782b8abc8bdc10bdc0b70a7fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.SymbolicDynamics.Basic\nimport Mathlib.Topology.MetricSpace.Defs\n\nopen SymbolicDynamics.FullShift\n\n/-- The left shift at a time in the indexing monoid. -/\ndef MeddaughStephens54.shiftAt {A G : Type} [TopologicalSpace A] [AddMonoid G]\n    (X : Subshift A G) (i : G) (x : X.carrier) : X.carrier :=\n  ⟨shift i x.1, X.mapsTo i x.2⟩\n\n/-- A word indexed by an integer interval occurs at those coordinates. -/\ndef MeddaughStephens54.matchesBilateral {A : Type} {a b : ℤ}\n    (x : ℤ → A) (w : Set.Icc a b → A) : Prop :=\n  ∀ i : Set.Icc a b, x i.1 = w i\n\n/-- Definition 3.5, placing the two legal concatenations on the same bridge interval. -/\ndef MeddaughStephens54.bilateralQFT {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℤ) : Prop :=\n  ∃ M : ℕ, ∀ n : ℕ, M ≤ n → ∀ (a : ℤ) (p q : ℕ),\n    ∀ (u : Set.Icc (a - p) (a - 1) → A)\n      (w : Set.Icc a (a + n - 1) → A)\n      (v : Set.Icc (a + n) (a + n + q - 1) → A),\n    (∃ x : X.carrier, matchesBilateral x.1 u ∧ matchesBilateral x.1 w) →\n    (∃ y : X.carrier, matchesBilateral y.1 w ∧ matchesBilateral y.1 v) →\n    ∃ w' : Set.Icc a (a + n - 1) → A, ∃ z : X.carrier,\n      matchesBilateral z.1 u ∧ matchesBilateral z.1 w' ∧ matchesBilateral z.1 v\n\n/-- One orbit traces a single-jump pseudo-orbit outside a uniform interval about time zero. -/\ndef MeddaughStephens54.bilateralShadowing {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℤ) [MetricSpace X.carrier] : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℕ, 0 < L ∧\n    ∀ x y : X.carrier, dist x y < δ →\n      ∃ z : X.carrier,\n        (∀ t : ℤ, t ≤ -(L : ℤ) → dist (shiftAt X t z) (shiftAt X t x) < ε) ∧\n        (∀ t : ℤ, (L : ℤ) ≤ t → dist (shiftAt X t z) (shiftAt X t y) < ε)\n\n/-- A natural-time word of length n occurs starting at the specified coordinate. -/\ndef MeddaughStephens54.matchesForward {A : Type} {n : ℕ}\n    (x : ℕ → A) (start : ℕ) (w : Fin n → A) : Prop :=\n  ∀ i : Fin n, x (start + i.1) = w i\n\n/-- Definition 3.5 for forward shifts. Each legal concatenation is moved to the origin. -/\ndef MeddaughStephens54.forwardQFT {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℕ) : Prop :=\n  ∃ M : ℕ, ∀ n : ℕ, M ≤ n → ∀ p q : ℕ,\n    ∀ (u : Fin p → A) (w : Fin n → A) (v : Fin q → A),\n    (∃ x : X.carrier, matchesForward x.1 0 u ∧ matchesForward x.1 p w) →\n    (∃ y : X.carrier, matchesForward y.1 0 w ∧ matchesForward y.1 n v) →\n    ∃ w' : Fin n → A, ∃ z : X.carrier,\n      matchesForward z.1 0 u ∧ matchesForward z.1 p w' ∧ matchesForward z.1 (p + n) v\n\n/-- One orbit traces both available pieces of a forward single-jump pseudo-orbit.\nThe tolerance and the size of the omitted interval are uniform in the jump time. -/\ndef MeddaughStephens54.forwardShadowing {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℕ) [MetricSpace X.carrier] : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℕ, 0 < L ∧\n    ∀ (s : ℕ) (x y : X.carrier), dist (shiftAt X s x) y < δ →\n      ∃ z : X.carrier,\n        (∀ t : ℕ, t + L ≤ s → dist (shiftAt X t z) (shiftAt X t x) < ε) ∧\n        (∀ t : ℕ, s + L ≤ t → dist (shiftAt X t z) (shiftAt X (t - s) y) < ε)\n\n/-- Meddaugh–Stephens, Question 5.4, for both full-shift index sets of Section 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [TopologicalSpace A] [DiscreteTopology A] [Finite A],\n    (∀ (X : Subshift A ℤ) (d : MetricSpace X.carrier),\n      d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace X.carrier) →\n      letI : MetricSpace X.carrier := d\n      MeddaughStephens54.bilateralQFT X ↔ MeddaughStephens54.bilateralShadowing X) ∧\n    (∀ (X : Subshift A ℕ) (d : MetricSpace X.carrier),\n      d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace X.carrier) →\n      letI : MetricSpace X.carrier := d\n      MeddaughStephens54.forwardQFT X ↔ MeddaughStephens54.forwardShadowing X)\n",
+    "state": "preparing",
+    "target_digest": "4fe3d32b543b842e04128623275432d0ff3ec63132a8809d516237e4f626fec4"
+  },
+  "target_id": "proposition"
+}
